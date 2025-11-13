@@ -2,10 +2,11 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 
+
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule], // ← AGREGAR ReactiveFormsModule aquí
+  imports: [CommonModule, ReactiveFormsModule], // ← ReactiveFormsModule
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
@@ -26,12 +27,12 @@ export class LoginComponent {
   onLogin() {
     if (this.loginForm.valid) {
       this.isLoading = true;
-      // Tu lógica de login aquí
+      // logica autenticacion
       console.log('Login attempt:', this.loginForm.value);
-      // Simulamos una petición
+      // simula peticion
       setTimeout(() => {
         this.isLoading = false;
-        // Aquí iría tu lógica real de autenticación
+        // logica real de autenticacion
       }, 2000);
     } else {
       // Marcar todos los campos como touched para mostrar errores

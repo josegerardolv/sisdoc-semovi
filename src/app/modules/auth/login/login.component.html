@@ -1,0 +1,68 @@
+<div class="login-container">
+  <!-- Tarjeta de Login -->
+  <div class="login-card">
+    <!-- Logos DENTRO de la tarjeta -->
+    <div class="logos-container">
+      <!--<img src="assets/images/icons/Icon_gob.svg" alt="Gobierno" class="logo-gobierno">-->
+      <img src="assets/images/icons/logo_movilidad.svg" alt="Movilidad" class="logo-movilidad"><!--se agrega logo al login-->
+    </div>
+
+    <!-- Títulos DENTRO de la tarjeta -->
+    <div class="header-inside-card">
+      <!--<div class="movilidad-title">MOVILIDAD</div>-->
+      <!--<div class="secretaria-title">SECRETARÍA DE MOVILIDAD</div>-->
+    </div>
+
+    <!-- Título del Sistema -->
+    <div class="system-title">
+      Sistema Recepción y
+       Control Documental
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="login-form">
+      
+      <!-- Campo Usuario -->
+      <div class="form-group">
+        <label class="form-label">Usuario</label>
+        <div class="input-container">
+          <input 
+            type="email" 
+            formControlName="email"
+            placeholder="Ingresa Correo institucional"
+            class="form-input"
+            autocomplete="email">
+        </div>
+        <div class="error-message" *ngIf="email?.invalid && email?.touched">
+          El correo es requerido
+        </div>
+      </div>
+
+      <!-- Campo Contraseña -->
+      <div class="form-group">
+        <label class="form-label">Contraseña</label>
+        <div class="input-container">
+          <input 
+            type="password" 
+            formControlName="password"
+            placeholder="Ingresa Contraseña"
+            class="form-input"
+            autocomplete="current-password">
+        </div>
+        <div class="error-message" *ngIf="password?.invalid && password?.touched">
+          La contraseña es requerida
+        </div>
+      </div>
+
+      <!-- Botón de Login -->
+      <div class="login-actions">
+        <button 
+          type="submit" 
+          class="login-btn"
+          [disabled]="loginForm.invalid || isLoading">
+          <span *ngIf="!isLoading">Iniciar Sesión</span>
+          <span *ngIf="isLoading">Cargando...</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

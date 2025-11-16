@@ -419,7 +419,7 @@ export class ButtonGroupFactory {
       }
     });
     
-    // Páginas visibles (lógica simplificada)
+    // Páginas visibles
     const startPage = Math.max(1, currentPage - 2);
     const endPage = Math.min(totalPages, currentPage + 2);
     

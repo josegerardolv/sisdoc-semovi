@@ -1,34 +1,63 @@
-# Oficialía ST - Secretaría de Movilidad
+# SISDOC PRO459 - Sistema de Recepción y Control Documental
 
-Sistema de Recepción y Control Documental para la Secretaría de Movilidad del Gobierno del Estado.
+## 📋 Descripción
+Sistema web desarrollado en Angular para la gestión digitalizada de documentos en la Secretaría de Movilidad (SEMOVI), siguiendo los lineamientos institucionales de MORENA.
 
-## 🚀 Tecnologías
+## 🚀 Características Técnicas
 
-- **Angular**: 20.3.9
-- **Node.js**: 20.19.5
-- **npm**: 10.8.2
-- **Angular CLI**: 20.3.9
+### Frontend
+- **Framework**: Angular 20
+- **Lenguaje**: TypeScript  
+- **Estilos**: SCSS + Angular Material
+- **Componentes**: Arquitectura standalone
+- **UI/UX**: Design System institucional MORENA
+- **Node.js**: 24.x (LTS)
 
-## 📦 Instalación y Desarrollo
+### Funcionalidades Principales
+- ✅ Recepción y foliado de documentos
+- ✅ Digitalización y almacenamiento seguro
+- ✅ Turnado y asignación a dependencias
+- ✅ Seguimiento y consulta en tiempo real
+- ✅ Control de acceso por roles institucionales
 
+
+## 🛠️ Instalación y Desarrollo
+
+### Prerrequisitos
+- **Node.js**: 24.x LTS
+- **npm**: 10.8.2+ o **pnpm**: 9.x+ 
+- **Angular CLI**: 20.3.10
+
+### ✅ Versiones
 ```bash
+node --version    #  v24.11.1
+npm --version     #  11.6.2
+ng version        # Debe ser 20.3.9
+
+# Clonar repositorio
+git clone [url-del-repositorio]
+cd oficialia-st
+
 # Instalar dependencias
 npm install
+
+# Instalar Angular Material
+ng add @angular/material
 
 # Servidor de desarrollo
 ng serve
 
-# La aplicación estará disponible en:
+# Abrir en navegador
 http://localhost:4200
 
-# Generar nuevo componente
-ng generate component modules/nombre-modulo/nombre-componente
-
-# Build de producción
+# Desarrollo
 ng build
 
-# Ejecutar pruebas unitarias
+# Producción
+ng build --configuration=production
+
+# Ejecutar pruebas
 ng test
 
-# Ejecutar pruebas e2e
-ng e2e
+# Linter
+ng lint

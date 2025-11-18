@@ -1,4 +1,5 @@
 /* login.component.scss */
+
 .login-container {
   box-sizing: border-box;
   position: relative;
@@ -11,7 +12,7 @@
   align-items: center;
   justify-content: center;
   font-family: 'Montserrat', 'Arial', sans-serif;
-  
+
   @media (min-width: 1568px) {
     width: 1568px;
     height: 1080px;
@@ -19,180 +20,280 @@
   }
 }
 
+/* tarjeta del login, la hice más compacta para que no se vea tan vacía */
 .login-card {
   box-sizing: border-box;
-  width: min(500px, 85vw); /* REDUCIDO de 700px */
-  height: min(650px, 80vh); /* REDUCIDO de 850px */
+  width: min(420px, 90vw);
+  height: auto;
+  min-height: 580px;
   background: #FFFFFF;
-  border: 1px solid rgba(0, 0, 0, 0.52);
+  border: 1px solid rgba(0, 0, 0, 0.18);
   border-radius: 20px;
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 40px 0; /* REDUCIDO de 50px */
+  justify-content: flex-start;
+  padding: 40px 30px 20px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15),
+              0 8px 10px -6px rgba(0, 0, 0, 0.15);
 }
 
-/* LOGO MOVILIDAD - MÁS PEQUEÑO */
+/* ---------- logo grande arriba ---------- */
 .logos-container {
-  margin-bottom: 30px; /* REDUCIDO de 40px */
+  margin-bottom: 10px;
   text-align: center;
-  
+
   .logo-movilidad {
-    height: min(80px, 8vh); /* REDUCIDO de 100px */
+    display: inline-block;
+    height: 60px;
     width: auto;
-    max-width: 300px; /* REDUCIDO de 400px */
+    padding: 10px;
+    background: hsl(0, 50%, 23%);   /* fondo morena */
+    border-radius: 8px;    /* esquinas cuadradas suaves */
   }
 }
-
-/* HEADER INSTITUCIONAL - MÁS PEQUEÑO */
-.login-header {
-  text-align: center;
-  margin-bottom: 25px; /* REDUCIDO de 30px */
-  
-  .movilidad-title {
-    font-size: min(24px, 4.5vw); /* REDUCIDO de 28px */
-    font-weight: 900;
-    color: #8B1538;
-    margin-bottom: 4px; /* REDUCIDO */
-    text-transform: uppercase;
-    letter-spacing: 0.8px; /* REDUCIDO */
-    line-height: 1;
-  }
-  
-  .secretaria-title {
-    font-size: min(14px, 2.8vw); /* REDUCIDO de 16px */
-    color: #666;
-    font-weight: 600;
-    letter-spacing: 0.4px; /* REDUCIDO */
-  }
-}
-
-/* ADAPTAR EL LGIN MAS PEQUEÑO*/
+/* título del sistema, lo centré y le bajé el tamaño para que no grite */
 .system-title {
-  font-family: 'Montserrat';
-  font-weight: 700;
-  font-size: min(26px, 4vw); /* REDUCIDO de 32px */
-  line-height: 1.3;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 1px;
   text-align: center;
   color: #6B1028;
-  margin-bottom: min(40px, 6vh); /* REDUCIDO de 50px */
-  width: 85%;
-  
-  br {
+  margin-bottom: 30px;
+  line-height: 1.45;
+
+  .sub-title {
     display: block;
-    content: "";
-    margin-bottom: 6px; /* REDUCIDO de 8px */
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b5563;
+    margin-top: 8px;
+    letter-spacing: 0.3px;
   }
+  .semovi {
+      color: lch(22.66% 51.6 38.73);           /* mismo indo que el fondo del logo */
+    }
 }
 
+/* formulario más apretado, menos hueco entre campos */
 .login-form {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: min(40px, 5vh); /* REDUCIDO de 50px */
+  gap: 25px;
 }
 
 .form-group {
-  width: min(450px, 80vw); /* REDUCIDO de 520px */
+  width: 100%;
+  max-width: 340px;
   position: relative;
 }
 
+/* etiquetas más discretas */
 .form-label {
   font-family: 'Montserrat';
   font-weight: 400;
-  font-size: min(18px, 2.8vw); /* REDUCIDO de 22px */
-  line-height: 1.2;
-  color: rgba(0, 0, 0, 0.62);
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.7);
   display: block;
-  margin-bottom: 10px; /* REDUCIDO de 12px */
+  margin-bottom: 6px;
   text-align: left;
   width: 100%;
 }
 
+/* inputs más delgados, menos altos para que no se vean como botones */
 .form-input {
   box-sizing: border-box;
   width: 100%;
-  height: min(55px, 7vh); /* REDUCIDO de 65px */
+  height: 48px;
   background: #FFFFFF;
-  border: 1px solid rgba(69, 69, 69, 0.69);
-  border-radius: 20px;
-  padding: 0 20px; /* REDUCIDO de 25px */
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  padding: 0 16px;
   font-family: 'Montserrat';
   font-weight: 400;
-  font-size: min(16px, 2.5vw); /* REDUCIDO de 20px */
-  
+  font-size: 15px;
+
   &::placeholder {
-    color: rgba(0, 0, 0, 0.62);
-    font-size: min(16px, 2.5vw); /* REDUCIDO */
-  }
-  
-  &[type="password"] {
-    height: min(55px, 7vh); /* REDUCIDO */
-    border: 1px solid rgba(0, 0, 0, 0.4);
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 14px;
   }
 }
 
+/* mensaje de error, lo pegué más abajo para que no brinque el input */
 .error-message {
   color: #dc3545;
-  font-size: min(14px, 2vw); /* REDUCIDO de 16px */
+  font-size: 12px;
   font-family: 'Montserrat';
   position: absolute;
-  bottom: -22px; /* REDUCIDO de 25px */
-  left: 0;
+  bottom: -18px;
+  left: 4px;
 }
 
+/* botón más delgado y sin tanto relleno */
 .login-actions {
-  width: min(450px, 80vw); /* REDUCIDO de 520px */
-  margin-top: min(25px, 3vh); /* REDUCIDO de 35px */
+  width: 100%;
+  max-width: 340px;
+  margin-top: 10px;
 }
 
 .login-btn {
-  box-sizing: border-box;
   width: 100%;
-  height: min(70px, 8vh); /* REDUCIDO de 85px */
-  background: #BF788B;
-  border: 1px solid rgba(69, 69, 69, 0.69);
-  border-radius: 20px;
+  height: 50px;
+  background: #8B1538;
+  border: none;
+  border-radius: 12px;
   font-family: 'Montserrat';
   font-weight: 500;
-  font-size: min(22px, 3vw); /* REDUCIDO de 26px */
-  line-height: 1.2;
-  text-align: center;
+  font-size: 16px;
   color: #FFFFFF;
   cursor: pointer;
-  
+
   &:hover:not(:disabled) {
-    background: #a85a75;
+    background: #6B0F28;
   }
-  
+
   &:disabled {
     background: #cccccc;
   }
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .login-container {
-    padding: 15px;
-  }
-  
-  .login-card {
-    width: 95%;
-    height: auto;
-    min-height: min(500px, 80vh); /* REDUCIDO de 600px */
-    padding: 30px 20px; /* REDUCIDO */
+/* footer compacto, sin tanto espacio */
+.footer-container {
+  margin-top: 30px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  width: 100%;
+  max-width: 340px;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* logo del footer, lo hice chiquito para que no robe atención */
+.logo-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: hwb(0 11% 65%);
+  border-radius: 8px;  /* igual que arriba */
+
+  img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    /* sin filter, se ve el color original del SVG */
   }
 }
 
+.footer-text {
+  font-family: 'Montserrat', sans-serif;
+  .copyright {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4b5563;
+    margin: 0;
+  }
+  .version {
+    font-size: 10px;
+    font-weight: 500;
+    color: #6b7280;
+    margin: 2px 0 0 0;
+  }
+}
+
+/* para que no se desborde en móvil */
 @media (max-width: 480px) {
   .login-card {
-    padding: 25px 15px; /* REDUCIDO */
+    padding: 30px 20px 15px;
   }
-  
+
+  .system-title {
+    font-size: 18px;
+  }
+
   .login-form {
-    gap: 30px; /* REDUCIDO de 35px */
+    gap: 20px;
   }
+}
+
+/* para posicionar el ícono dentro del input */
+.input-container {
+  position: relative;
+}
+.input-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.input-icon img {
+  height: 18px;
+  width: auto;
+}
+.input-icon svg {
+  color: rgba(0,0,0,.45);
+}
+
+/* input con espacio para el ícono */
+.form-input {
+  padding-left: 48px;   /* deja hueco al logo */
+}
+/* botón de login mejorado */
+.login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #8B1538;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(139, 21, 56, 0.25);
+
+  &:hover:not(:disabled) {
+    background: #6B0F28;
+    box-shadow: 0 6px 16px rgba(139, 21, 56, 0.35);
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    background: #cccccc;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+}
+
+.btn-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-icon {
+  width: 20px;
+  height: 20px;
+  stroke: #ffffff;
+}
+.btn-icon {
+  height: 20px;
+  filter: brightness(0) invert(1); /* logo blanco sobre fondo guinda */
 }

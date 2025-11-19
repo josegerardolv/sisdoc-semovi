@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SISDOC PRO459 - Sistema de Recepción y Control Documental
 
 ## 📋 Descripción
@@ -61,3 +62,7 @@ ng test
 
 # Linter
 ng lint
+=======
+# sisdoc-semovi
+Sistema de Recepción y Control Documental - SEMOVI
+>>>>>>> 55bf2421f71ae44813d265ad8dab76c4b8c35b47

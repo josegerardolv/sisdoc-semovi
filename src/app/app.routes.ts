@@ -1,18 +1,29 @@
+// src/app/app.routes.ts - 
 import { Routes } from '@angular/router';
-import { LoginComponent } from './modules/auth/login/login.component';
+import { AuthGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   { 
     path: 'login', 
-    component: LoginComponent 
+    loadComponent: () => 
+      import('./modules/auth/login/login.component')
+        .then(m => m.LoginComponent) 
   },
   { 
+    path: 'dashboard',
+    loadChildren: () => 
+      import('./modules/dashboard/dashboard.routes')
+        .then(m => m.DASHBOARD_ROUTES),
+    canActivate: [AuthGuard]
+  },
+  // ✅ REDIRECCIÓN CORRECTA
+  { 
     path: '', 
-    redirectTo: '/login', 
+    redirectTo: '/login',  // ← Redirigir a login en lugar de dashboard
     pathMatch: 'full' 
   },
   { 
     path: '**', 
-    redirectTo: '/login' 
+    redirectTo: '/login'   // ← Para rutas no encontradas también al login
   }
 ];

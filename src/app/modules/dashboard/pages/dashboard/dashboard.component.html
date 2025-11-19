@@ -1,0 +1,74 @@
+<!-- src/app/modules/dashboard/pages/dashboard/dashboard.component.html -->
+<div class="max-w-7xl mx-auto">
+  <!-- Banner de Bienvenida -->
+  <div class="bg-gradient-institucional rounded-2xl p-8 mb-8 text-white shadow-institucional-lg">
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold mb-2">Bienvenido al SISDOC PRO459</h1>
+        <p class="text-white/90 text-lg max-w-2xl">
+          Sistema de Recepción y Control Documental de la Secretaría de Movilidad
+        </p>
+      </div>
+      <div class="text-6xl">📋</div>
+    </div>
+  </div>
+
+  <!-- Estadísticas Rápidas -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white rounded-xl shadow-institucional p-6 border-l-4 border-stats-morado">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium">Documentos Recibidos</p>
+          <p class="text-2xl font-bold text-gray-900 mt-1">1,247</p>
+        </div>
+        <div class="text-3xl">📥</div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-institucional p-6 border-l-4 border-stats-naranja">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium">Pendientes de Revisión</p>
+          <p class="text-2xl font-bold text-gray-900 mt-1">89</p>
+        </div>
+        <div class="text-3xl">⏳</div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-institucional p-6 border-l-4 border-stats-azul">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium">Turnados</p>
+          <p class="text-2xl font-bold text-gray-900 mt-1">956</p>
+        </div>
+        <div class="text-3zl">🔄</div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-institucional p-6 border-l-4 border-stats-verde">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium">Atendidos</p>
+          <p class="text-2xl font-bold text-gray-900 mt-1">734</p>
+        </div>
+        <div class="text-3xl">✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Búsqueda Rápida -->
+  <div class="bg-white rounded-xl shadow-institucional p-6 mb-8">
+    <h2 class="text-xl font-semibold text-institucional-guinda mb-4">
+      Búsqueda Rápida de Documentos
+    </h2>
+    <div class="relative">
+      <input 
+        type="text" 
+        placeholder="Buscar por folio, remitente, asunto..."
+        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-institucional-guinda focus:ring-2 focus:ring-institucional-guinda/20 transition-all duration-200">
+      <button class="absolute right-2 top-2 bg-institucional-guinda text-white px-6 py-1 rounded-lg hover:bg-institucional-guinda-dark transition-colors">
+        🔍 Buscar
+      </button>
+    </div>
+  </div>
+</div>

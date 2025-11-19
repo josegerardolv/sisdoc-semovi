@@ -1,12 +1,14 @@
+// src/app/modules/auth/login/login.component.ts - CORREGIDO
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-
+import { Router } from '@angular/router'; // ← AÑADIR Router
+import { AuthService } from '../../../core/services/auth.service'; // ← AÑADIR AuthService
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule], // ← ReactiveFormsModule
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
@@ -14,7 +16,11 @@ export class LoginComponent {
   loginForm: FormGroup;
   isLoading = false;
 
-  constructor(private fb: FormBuilder) {
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService, // ← INYECTAR AuthService
+    private router: Router // ← INYECTAR Router
+  ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', Validators.required]
@@ -27,15 +33,19 @@ export class LoginComponent {
   onLogin() {
     if (this.loginForm.valid) {
       this.isLoading = true;
-      // logica autenticacion
+      
       console.log('Login attempt:', this.loginForm.value);
-      // simula peticion
+      
+      // Simular petición de autenticación
       setTimeout(() => {
+        //  GUARDAR TOKEN y REDIRIGIR
+        this.authService.login(this.loginForm.value);
         this.isLoading = false;
-        // logica real de autenticacion
-      }, 2000);
+        
+        //  REDIRIGIR AL DASHBOARD
+        this.router.navigate(['/dashboard']);
+      }, 1500);
     } else {
-      // Marcar todos los campos como touched para mostrar errores
       this.markFormGroupTouched();
     }
   }

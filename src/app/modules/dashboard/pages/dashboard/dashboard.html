@@ -1,0 +1,21 @@
+<!-- src/app/modules/dashboard/pages/dashboard/dashboard.component.html -->
+<div class="max-w-7xl mx-auto p-6">
+  <div class="bg-gradient-institucional rounded-2xl p-8 mb-8 text-white shadow-institucional-lg">
+    <h1 class="text-3xl font-bold mb-2">Bienvenido al SISDOC PRO459</h1>
+    <p class="text-white/90 text-lg">Sistema de Recepción y Control Documental</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div *ngFor="let stat of quickStats" 
+         class="bg-white rounded-xl shadow-institucional p-6 border-l-4" 
+         [class]="stat.color + ' border-l-4'">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium">{{ stat.label }}</p>
+          <p class="text-2xl font-bold text-gray-900 mt-1">{{ stat.value }}</p>
+        </div>
+        <div class="text-3xl">{{ stat.icon }}</div>
+      </div>
+    </div>
+  </div>
+</div>
